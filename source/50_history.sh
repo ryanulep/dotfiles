@@ -23,8 +23,3 @@ ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
 # history-substring-search: up/down arrows search history by typed prefix
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
-
-export ERL_AFLAGS="-kernel shell_history enabled"
-
-# can also bind to atuin-up-search
-# bindkey '^s' atuin-search
