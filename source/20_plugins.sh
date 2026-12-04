@@ -20,13 +20,15 @@ if ! zgenom saved; then
 
   zgenom ohmyzsh
 
-  # Setup eget to download core apps
-  test -d "$HOME/bin" || mkdir -p "$HOME/bin"
-  command -v eget > /dev/null 2>&1 || (bash "$DOTFILES/scripts/eget.sh" && mv $HOME/eget $HOME/bin/)
+  # Setup eget to download core apps on Linux (macOS uses Homebrew via Brewfile)
+  if [[ "$(uname -s)" == "Linux" ]]; then
+    test -d "$HOME/bin" || mkdir -p "$HOME/bin"
+    command -v eget > /dev/null 2>&1 || (bash "$DOTFILES/scripts/eget.sh" && mv $HOME/eget $HOME/bin/)
 
-  # Install core CLI tools using eget
-  command -v zoxide > /dev/null 2>&1 || eget ajeetdsouza/zoxide
-  command -v bat > /dev/null 2>&1 || eget sharkdp/bat
+    # Install core CLI tools using eget
+    command -v zoxide > /dev/null 2>&1 || eget ajeetdsouza/zoxide
+    command -v bat > /dev/null 2>&1 || eget sharkdp/bat
+  fi
 
   # Core Zsh plugins
   zgenom load qoomon/zsh-lazyload    # Lazy load plugins and commands on demand
@@ -98,8 +100,10 @@ if ! zgenom saved; then
     zgenom load nilsonholger/osx-zsh-completions
   fi
 
-  # Add binaries
-  zgenom bin tj/git-extras
+  # Add binaries on Linux (macOS uses Homebrew via Brewfile)
+  if [[ "$(uname -s)" == "Linux" ]]; then
+    zgenom bin tj/git-extras
+  fi
 
   # save all to init script
   zgenom save
