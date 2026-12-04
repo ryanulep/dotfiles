@@ -6,14 +6,6 @@ ZGEN_AUTOLOAD_COMPINIT=0
 
 ## Pre-work before loading plugins
 
-ZSH_WEB_SEARCH_ENGINES=(
-    glean "https://usearch.glean.com/search?q="    # Glean Search
-    adoc "https://developer.android.com/s/results?q="    # Android Developer Docs
-    bzdoc "https://bazel.build/s/results?q="    # Bazel Docs
-    javadoc "https://docs.oracle.com/search/?category=java&product=en%2Fjava&q="
-    kdoc "https://kotlinlang.org/docs/home.html?s=full&q="    # Kotlin Docs
-)
-
 # Check for plugin and zgenom updates every 7 days
 # This does not increase the startup time.
 zgenom autoupdate
@@ -32,9 +24,6 @@ if ! zgenom saved; then
   command -v bat > /dev/null 2>&1 || eget sharkdp/bat
 
   # Core Zsh plugins
-  zgenom load jandamm/zgenom-ext-eval    # Quickly generate plugins from a command or heredoc.
-  zgenom load jandamm/zgenom-ext-release    # Use zgenom and gh to download github releases.
-  zgenom load jandamm/zgenom-ext-run    # Run commands in the plugin folder
   zgenom load qoomon/zsh-lazyload    # Lazy load plugins and commands on demand
   zgenom load zsh-users/zsh-completions    # Additional completion definitions for
 
@@ -61,11 +50,6 @@ if ! zgenom saved; then
   zgenom ohmyzsh plugins/git
   if (( $+commands[tig] )); then
     zgenom ohmyzsh plugins/tig
-  fi
-  if (( $+commands[bat] )); then
-    # Use diff-so-fancy for better syntax highlighting and formatting
-    # Only works if bat is installed
-    zgenom load so-fancy/diff-so-fancy
   fi
 
   # File management / navigation
@@ -100,7 +84,6 @@ if ! zgenom saved; then
   zgenom load zdharma-continuum/fast-syntax-highlighting    # Faster CLI syntax highlighting with more features
 
   # Productivity
-  # zgenom ohmyzsh plugins/web-search    # Search the web from the command line
   zgenom ohmyzsh plugins/jsontools    # Handling JSON data
   if (( $+commands[bazel] )); then
     zgenom ohmyzsh plugins/bazel    # Bazel build system support
