@@ -1,5 +1,6 @@
 *.local
 backups/
+caches/
 .DS_Store
 link/.tmux/plugins/*
 config/jj/repos/
