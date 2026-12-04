@@ -71,14 +71,3 @@ zstyle ':fzf-tab:complete:man:*' fzf-preview 'man $word | col -bx | bat --langua
 zstyle ':fzf-tab:complete:(-command-|-parameter-|-brace-parameter-|export|unset|expand):*' \
 	fzf-preview 'echo ${(P)word}'
 zstyle ':fzf-tab:complete:*:*' fzf-preview 'fzf-tab-preview $realpath'
-
-if [[ ! -z "$DEVPOD_NAME" ]]; then
-    # Install latest version on devpod
-    if [[ ! -f "$HOME/.fzf.zsh" ]]; then
-        git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
-        echo "y y n " | tr ' ' '\n' | ~/.fzf/install
-    fi
-    export FZF_PATH="$HOME/.fzf"
-    export PATH="$HOME/.fzf/bin:$PATH"
-    source "$HOME/.fzf.zsh"
-fi
