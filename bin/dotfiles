@@ -284,8 +284,7 @@ function init_files() {
     for opt in "${menu_options[@]}"; do
       remove=
       for os in "${oses[@]}"; do
-        # [[ "$opt" =~ (^|[^a-z])$os($|[^a-z]) ]] && remove=1 && break
-        remove=1 && break
+        [[ "$opt" =~ (^|[^a-z])$os($|[^a-z]) ]] && remove=1 && break
       done
       [[ "$remove" ]] || menu_selects=("${menu_selects[@]}" "$opt")
     done
@@ -477,7 +476,7 @@ if [[ ! -d $DOTFILES ]]; then
   e_header "Downloading dotfiles"
   ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -T git@github.com > /dev/null 2>&1
   if [[ $? -le 1 ]]; then
-    git clone --branch main --recursive git://github.com/ryanulep/dotfiles.git $DOTFILES
+    git clone --branch main --recursive git@github.com:ryanulep/dotfiles.git $DOTFILES
   else
     # Fallback to HTTPS if SSH is not correctly configured
     git clone --branch main --recursive https://github.com/ryanulep/dotfiles.git $DOTFILES
