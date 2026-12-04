@@ -6,6 +6,11 @@ ZGEN_AUTOLOAD_COMPINIT=0
 
 ## Pre-work before loading plugins
 
+zstyle ':omz:plugins:alias-finder' autoload yes
+zstyle ':omz:plugins:alias-finder' longer yes
+zstyle ':omz:plugins:alias-finder' exact yes
+zstyle ':omz:plugins:alias-finder' cheaper yes
+
 # Check for plugin and zgenom updates every 7 days
 # This does not increase the startup time.
 zgenom autoupdate
@@ -62,10 +67,6 @@ if ! zgenom saved; then
   # Aliases
   zgenom ohmyzsh plugins/common-aliases    # Creates helpful shortcut aliases for many commonly used commands
   zgenom ohmyzsh plugins/alias-finder    # Creates helpful shortcut aliases for many commonly used commands
-  zstyle ':omz:plugins:alias-finder' autoload yes
-  zstyle ':omz:plugins:alias-finder' longer yes
-  zstyle ':omz:plugins:alias-finder' exact yes
-  zstyle ':omz:plugins:alias-finder' cheaper yes
   zgenom load brymck/print-alias    # Prints commands with aliases expanded on the CLI
 
   # Shell enhancements
