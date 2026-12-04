@@ -1,4 +1,3 @@
-brew "ankitpokhrel/jira-cli/jira-cli"
 brew "bash"
 brew "bat"
 brew "bat-extras"
