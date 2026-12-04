@@ -18,10 +18,6 @@ function b() {
 		xargs open
 }
 
-function emoj() {
-	emoji-fzf preview | fzf --preview 'emoji-fzf get --name {1}' | cut -d " " -f 1 | emoji-fzf get | pbcopy
-}
-
 function ghstars() {
 	gh api --paginate users/ryanulep/starred | jq -rc '.[].full_name' | fzf
 }
