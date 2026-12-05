@@ -118,5 +118,5 @@ fi
 
 # Lazy load plugins which are not needed at startup
 # SDK and NVM — must be outside the save block to run every startup
-lazyload sdk -- 'export SDKMAN_DIR="$HOME/.sdkman" && source "$HOME/.sdkman/bin/sdkman-init.sh"'
+lazyload sdk -- 'export SDKMAN_DIR="$HOME/.sdkman" && [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"'
 lazyload nvm npm node -- 'export NVM_DIR="$HOME/.nvm" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"'
